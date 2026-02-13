@@ -1,0 +1,77 @@
+ghanti-frame/
+│── index.html
+│── style.css
+│── script.js
+│── frame.png
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <title>घण्टी Frame Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>परिवर्तनको लागि घण्टी</h2>
+
+<input type="file" id="upload" accept="image/*">
+<br><br>
+
+<canvas id="canvas" width="1080" height="1080"></canvas>
+
+<br>
+<button id="download">Download Photo</button>
+
+<script src="script.js"></script>
+</body>
+</html>8
+body {
+  text-align: center;
+  font-family: sans-serif;
+  background: #f5fff7;
+}
+
+h2 {
+  color: #0b6623;
+}
+
+canvas {
+  width: 300px;
+  border: 2px solid #0b6623;
+  margin-top: 10px;
+}
+
+button {
+  background: #0b6623;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 15px;
+  cursor: pointer;
+} 
+const upload = document.getElementById("upload");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const frame = new Image();
+frame.src = "frame.png";
+
+upload.addEventListener("change", function () {
+  const file = this.files[0];
+  const img = new Image();
+
+  img.onload = function () {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, 1080, 1080);
+    ctx.drawImage(frame, 0, 0, 1080, 1080);
+  };
+
+  img.src = URL.createObjectURL(file);
+});
+
+document.getElementById("download").onclick = function () {
+  const link = document.createElement("a");
+  link.download = "ghanti-frame.png";
+  link.href = canvas.toDataURL();
+  link.click();
+};
